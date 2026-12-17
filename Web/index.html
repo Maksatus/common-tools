@@ -15,6 +15,7 @@ body{display:flex;flex-direction:column}
   height:36px; padding:0 10px;
   background:var(--panel); border-bottom:1px solid var(--rule);
 }
+.bar[hidden]{display:none}
 .brand{
   display:flex; align-items:center; gap:7px;
   font-weight:700; font-size:13px; color:var(--ink);
@@ -91,8 +92,6 @@ main{flex:1;min-height:0;position:relative}
 .howto video{display:block;width:100%;height:auto;margin-top:8px;border-radius:var(--radius);background:var(--field)}
 .howto form{margin-top:18px;text-align:right}
 
-.note{margin-top:24px;font-size:12px;color:var(--ink3)}
-.note a{color:var(--ink2)}
 
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
 iframe[hidden]{display:none}
@@ -100,7 +99,7 @@ iframe[hidden]{display:none}
 </head>
 <body>
 
-<header class="bar">
+<header class="bar" id="bar" hidden>
   <a class="brand" href="#"><i aria-hidden="true"></i>CommonTools</a>
   <nav class="tabs" id="tabs" aria-label="Веб-инструменты"></nav>
   <a class="solo" id="solo" target="_blank" rel="noopener" hidden>Открыть отдельно ↗</a>
@@ -117,8 +116,6 @@ iframe[hidden]{display:none}
 
       <h2 class="section">Скачать<span>последние версии из Releases</span></h2>
       <div class="grid" id="dl"></div>
-
-      <p class="note">Если переключиться на другой инструмент и вернуться, работа в первом сохранится, пока открыта вкладка. Исходники и все версии: <a href="https://github.com/Maksatus/common-tools" target="_blank" rel="noopener">github.com/Maksatus/common-tools</a>.</p>
     </div>
   </section>
 </main>
@@ -274,6 +271,7 @@ function route(){
   const tool = TOOLS.find(t => t.id === id);
 
   $("home").hidden = !!tool;
+  $("bar").hidden = !tool;
   if (tool && !frames[id]){
     const f = document.createElement("iframe");
     f.src = src(tool);
