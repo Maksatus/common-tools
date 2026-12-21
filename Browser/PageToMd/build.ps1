@@ -2,8 +2,9 @@
   Собирает zip расширения для браузера.
   Версия берётся из manifest.json — отдельно её указывать не нужно.
 
-  На выходе: dist\PageToMd-v<версия>.zip, внутри — папка PageToMd,
-  которую выбирают в «Загрузить распакованное расширение».
+  На выходе: dist\PageToMd-v<версия>.zip, manifest.json в корне архива:
+  так его принимают магазины, а распакованную папку выбирают в
+  «Загрузить распакованное расширение».
 
   Запуск:  powershell -ExecutionPolicy Bypass -File build.ps1
 #>
@@ -21,14 +22,13 @@ $version = (Get-Content -LiteralPath (Join-Path $root 'manifest.json') -Raw -Enc
 if (-not $version) { throw 'В manifest.json нет поля version' }
 
 # то, что не должно попасть в архив
-$exclude = @('dist', 'build.ps1')
+$exclude = @('dist', 'build.ps1', 'README.md')
 
 $staging = Join-Path ([IO.Path]::GetTempPath()) ("pagetomd-" + [Guid]::NewGuid().ToString('N'))
-$folder = Join-Path $staging 'PageToMd'
-New-Item -ItemType Directory -Path $folder | Out-Null
+New-Item -ItemType Directory -Path $staging | Out-Null
 try {
     Get-ChildItem -LiteralPath $root | Where-Object { $exclude -notcontains $_.Name } | ForEach-Object {
-        Copy-Item -LiteralPath $_.FullName -Destination $folder -Recurse
+        Copy-Item -LiteralPath $_.FullName -Destination $staging -Recurse
     }
 
     if (-not (Test-Path -LiteralPath $OutDir)) {
@@ -38,7 +38,7 @@ try {
     if (Test-Path -LiteralPath $outPath) { Remove-Item -LiteralPath $outPath -Force }
 
     Add-Type -AssemblyName System.IO.Compression.FileSystem
-    # includeBaseDirectory = $false: в корне архива одна папка PageToMd
+    # includeBaseDirectory = $false: файлы ложатся в корень архива
     [IO.Compression.ZipFile]::CreateFromDirectory(
         $staging, $outPath, [IO.Compression.CompressionLevel]::Optimal, $false)
 } finally {
@@ -51,8 +51,8 @@ try {
 } finally {
     $entries.Dispose()
 }
-if ($names -notcontains 'PageToMd/manifest.json' -and $names -notcontains 'PageToMd\manifest.json') {
-    throw 'manifest.json не лежит в папке PageToMd — браузер такую папку не примет'
+if ($names -notcontains 'manifest.json') {
+    throw 'manifest.json не лежит в корне архива — магазин такой zip не примет'
 }
 
 $sizeKb = [Math]::Round((Get-Item -LiteralPath $outPath).Length / 1KB, 1)

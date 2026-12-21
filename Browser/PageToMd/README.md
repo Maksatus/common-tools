@@ -1,10 +1,10 @@
 # Page to MD
 
-Расширение для Яндекс Браузера: сохраняет страницу в Markdown.
+Расширение для Chrome, Edge и других браузеров на Chromium (версии 140 и новее): сохраняет страницу в Markdown.
 
 ## Установка
 
-1. Открыть `browser://extensions`.
+1. Открыть страницу расширений: `chrome://extensions`, в Edge `edge://extensions`.
 2. Включить «Режим разработчика».
 3. Нажать «Загрузить распакованное расширение» и выбрать эту папку.
 
@@ -35,4 +35,4 @@
 
 - [turndown](https://github.com/mixmark-io/turndown) 7.2.5
 - [@mozilla/readability](https://github.com/mozilla/readability) 0.6.0, только для страниц без `<article>` и `<main>`
-- [@joplin/turndown-plugin-gfm](https://github.com/laurent22/joplin) 1.0.71, обёрнут в функцию для запуска в браузере
+- [@joplin/turndown-plugin-gfm](https://github.com/laurent22/joplin) 1.0.73, файл без изменений; `gfm_exports.js` подключается перед ним вместо `exports` из CommonJS

@@ -43,10 +43,10 @@ jobs:
         run: |
           $tag = $env:GITHUB_REF -replace '^refs/tags/', ''
           $notes = @"
-          Page to MD — расширение для Яндекс Браузера: сохраняет страницу или выделенный фрагмент в Markdown.
+          Page to MD — расширение для Chrome, Edge и других браузеров на Chromium: сохраняет страницу или выделенный фрагмент в Markdown.
 
-          Скачайте ``PageToMd-${{ steps.build.outputs.version }}.zip``, распакуйте и положите папку ``PageToMd`` туда, где она будет лежать постоянно.
-          Затем ``browser://extensions`` → «Режим разработчика» → «Загрузить распакованное расширение» → папка ``PageToMd``.
+          Скачайте ``PageToMd-${{ steps.build.outputs.version }}.zip`` и распакуйте в папку, где она будет лежать постоянно.
+          Затем страница расширений (``chrome://extensions``, в Edge ``edge://extensions``) → «Режим разработчика» → «Загрузить распакованное расширение» → эта папка.
 
           Подробности: [README](https://github.com/${env:GITHUB_REPOSITORY}#page-to-md)
           "@

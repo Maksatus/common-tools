@@ -41,7 +41,7 @@ async function toDataUrl(text) {
 chrome.action.onClicked.addListener(async tab => {
   const [{ result }] = await chrome.scripting.executeScript({
     target: { tabId: tab.id },
-    files: ['lib/readability.js', 'lib/turndown.js', 'lib/turndown_plugin_gfm.js', 'content.js'],
+    files: ['lib/readability.js', 'lib/turndown.js', 'gfm_exports.js', 'lib/turndown_plugin_gfm.js', 'content.js'],
   });
   const { name, images } = result;
   const folder = images.length ? `${name}/` : '';

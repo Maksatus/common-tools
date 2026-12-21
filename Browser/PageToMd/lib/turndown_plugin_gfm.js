@@ -1,4 +1,3 @@
-var turndownPluginGfm = (function (exports) {
 'use strict';
 
 Object.defineProperty(exports, '__esModule', { value: true });
@@ -471,6 +470,3 @@ exports.highlightedCodeBlock = highlightedCodeBlock;
 exports.strikethrough = strikethrough;
 exports.tables = tables;
 exports.taskListItems = taskListItems;
-
-return exports;
-})({});
