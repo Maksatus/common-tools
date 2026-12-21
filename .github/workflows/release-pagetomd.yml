@@ -1,0 +1,55 @@
+name: Release Page to MD
+
+# Тег вида pagetomd-v1.1.0 -> сборка zip и релиз с ним.
+on:
+  push:
+    tags:
+      - 'pagetomd-v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Собрать zip
+        id: build
+        shell: pwsh
+        run: |
+          ./Browser/PageToMd/build.ps1
+          $version = (Get-Content 'Browser/PageToMd/manifest.json' -Raw | ConvertFrom-Json).version
+          "version=v$version" | Out-File $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Сверить версию в manifest.json с тегом
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        run: |
+          $tagVersion = $env:GITHUB_REF -replace '^refs/tags/pagetomd-', ''
+          $manifestVersion = '${{ steps.build.outputs.version }}'
+          if ($tagVersion -ne $manifestVersion) {
+            throw "Тег ($tagVersion) не совпадает с version в manifest.json ($manifestVersion). Поправьте одно из двух."
+          }
+          Write-Host "версии совпадают: $tagVersion"
+
+      - name: Создать релиз
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF -replace '^refs/tags/', ''
+          $notes = @"
+          Page to MD — расширение для Яндекс Браузера: сохраняет страницу или выделенный фрагмент в Markdown.
+
+          Скачайте ``PageToMd-${{ steps.build.outputs.version }}.zip``, распакуйте и положите папку ``PageToMd`` туда, где она будет лежать постоянно.
+          Затем ``browser://extensions`` → «Режим разработчика» → «Загрузить распакованное расширение» → папка ``PageToMd``.
+
+          Подробности: [README](https://github.com/${env:GITHUB_REPOSITORY}#page-to-md)
+          "@
+          gh release create $tag `
+            "Browser/PageToMd/dist/PageToMd-${{ steps.build.outputs.version }}.zip" `
+            --title "Page to MD ${{ steps.build.outputs.version }}" --notes $notes

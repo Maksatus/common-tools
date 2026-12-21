@@ -152,6 +152,26 @@ iframe[hidden]{display:none}
   <form method="dialog"><button class="primary">Понятно</button></form>
 </dialog>
 
+<dialog class="howto" id="howto-pagetomd" aria-labelledby="howto-pagetomd-title">
+  <h2 id="howto-pagetomd-title" tabindex="-1" autofocus>Как использовать Page to MD</h2>
+
+  <h3>Установить один раз</h3>
+  <ol>
+    <li>Распакуйте скачанный zip: внутри папка <b>PageToMd</b>.</li>
+    <li>Положите её туда, где она будет лежать всегда: браузер читает расширение прямо из неё.</li>
+    <li>Откройте <b>browser://extensions</b> и включите <b>Режим разработчика</b>.</li>
+    <li>Нажмите <b>Загрузить распакованное расширение</b> и выберите папку <b>PageToMd</b>.</li>
+  </ol>
+
+  <h3>Сохранить страницу</h3>
+  <ol>
+    <li>Нажмите на иконку расширения: статья сохранится в «Загрузки» файлом <b>.md</b>.</li>
+    <li>Чтобы сохранить только часть, сначала выделите её.</li>
+  </ol>
+
+  <form method="dialog"><button class="primary">Понятно</button></form>
+</dialog>
+
 <script>
 const REPO = "Maksatus/common-tools";
 
@@ -186,6 +206,13 @@ const DOWNLOADS = [
     name: "Fork Macros",
     desc: "Команды для Fork.",
     tags: ["Fork", "Git"],
+    howto: true
+  },
+  {
+    tag: "pagetomd", asset: /\.zip$/i, readme: "page-to-md",
+    name: "Page to MD",
+    desc: "Расширение для Яндекс Браузера: сохраняет страницу или выделенный фрагмент в Markdown.",
+    tags: ["Яндекс Браузер", "Markdown"],
     howto: true
   }
 ];
