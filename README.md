@@ -81,7 +81,7 @@ https://github.com/user-attachments/assets/04f233c9-0de7-48e7-b281-24943a4ebda0
 
 #### Скачать
 
-**[⬇ Скачать PageToMd-v1.1.1.zip](https://github.com/Maksatus/common-tools/releases/download/pagetomd-v1.1.1/PageToMd-v1.1.1.zip)**
+**[⬇ Скачать PageToMd-v1.1.2.zip](https://github.com/Maksatus/common-tools/releases/download/pagetomd-v1.1.2/PageToMd-v1.1.2.zip)**
 
 #### Установка
 
